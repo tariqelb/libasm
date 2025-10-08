@@ -1,12 +1,14 @@
 section	.data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section	.text
 	
-	global	_ft_list_size
+	global	ft_list_size
 
-_ft_list_size:
+ft_list_size:
 
-	xor	rcx, rcx		;
+	xor	r12, r12		;
 	xor	rax, rax		;
 		
 	.lst_loop_start:
@@ -14,10 +16,10 @@ _ft_list_size:
 		test	rdi, rdi	; test if rdi == NULL 
 		je	.lst_end_loop	; jump
 		
-		inc	rcx		; increament
+		inc	r12		; increament
 		mov	rdi, [rdi + 8]	; rdi = rdi->next
 		jmp	.lst_loop_start	; jump
 
 	.lst_end_loop:
-	mov	rax, rcx		;
+	mov	rax, r12		;
 	ret

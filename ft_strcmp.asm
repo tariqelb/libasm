@@ -1,10 +1,12 @@
 section .data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section .text
 
-	global	_ft_strcmp
+	global	ft_strcmp
 
-_ft_strcmp:					; function name
+ft_strcmp:					; function name
 
 	xor	rcx, rcx			; initialize rcx
 	xor	rax, rax			; set rax to zero
@@ -28,8 +30,8 @@ _ft_strcmp:					; function name
 			
 	xor	rax, rax
 	xor	rdx, rdx
-	mov	eax,	al			; move al byte to eax 4 byte
-	mov	edx,	dl			; move dl byte to edx 4 byte
+	movzx	eax, al				; move al byte to eax 4 byte
+	movzx	edx, dl				; move dl byte to edx 4 byte
 	sub	eax, edx			; sub for comapre and return on rax
 	;read value as signed to fix bug
 	ret

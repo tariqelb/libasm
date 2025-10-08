@@ -1,10 +1,12 @@
 section .data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section .text
 
-	global	_ft_strlen
+	global	ft_strlen
 
-_ft_strlen:				; function name
+ft_strlen:				; function name
 	xor	rax,rax			; initialize rax to zero
 
 	.strlen_loop_start:		; start of the loop

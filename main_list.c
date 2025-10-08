@@ -11,6 +11,9 @@ typedef struct	s_list
 
 
 void	ft_list_push_front(t_list **lst, t_list *new);
+void	ft_list_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *));
+int	ft_list_size(t_list *lst);
+
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
@@ -43,7 +46,6 @@ t_list	*ft_lstnew(void *content)
 	return (list);
 }
 
-int	ft_list_size(t_list *lst);
 
 int	ft_lstsize(t_list *lst)
 {
@@ -74,7 +76,6 @@ void	del(void *data)
 	return;
 }
 
-void	ft_list_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *));
 void	ft_lst_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *))
 {
 	t_list	*head;
@@ -123,6 +124,8 @@ void	ft_lst_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *))
 		}
 	}
 }
+
+
 
 
 int	main()

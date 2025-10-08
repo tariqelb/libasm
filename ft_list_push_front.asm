@@ -1,11 +1,12 @@
 section	.data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 
-	global	_ft_list_push_front
+	global	ft_list_push_front
 
-_ft_list_push_front:
+ft_list_push_front:
 
 	test	rsi, rsi
 	je	.list_is_null			; jump

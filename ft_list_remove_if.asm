@@ -1,18 +1,14 @@
 section	.data
-str1 db "check 1", 10, 0
-str2 db "check 2", 10, 0
-str3 db "head", 10, 0
-str4 db "middle", 10, 0
-char db 'a'
 
+section .note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 
-	global	_ft_list_remove_if
-	extern	_free
-	extern	_ft_write
+	global	ft_list_remove_if
+	extern	free
+	extern	ft_write
 
-_ft_list_remove_if:
+ft_list_remove_if:
 ; function prototype
 ; void    ft_lst_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *))
 ;struct s_list
@@ -48,20 +44,15 @@ _ft_list_remove_if:
 		cmp	r12, 0x0		; check for null end of lst
 		je	.done			; while (head)
 
-
-
 		mov	rdi, [r12]       	; arg for check(void*)
 		call	r14              	; call check
 		cmp	rax, 1			; test if check return 1
 		je	.remove_node		; jump
-		call	_ft_write_check1	; write something for debug
 		
 		.move_next:
 		mov	rbx, r12		; prev = head
 		mov	r12, [r12 + 8]		; head = head->next
 		jmp	.start_loop		; loop
-	
-
 
 		.remove_node:			; check is head or mid node 
 		mov	r8, [r13]		; move *lst to r8
@@ -74,10 +65,9 @@ _ft_list_remove_if:
 		mov	rdi, [r12]		; move head->content to arg
 		call	r15			; call del
 		mov	rdi, r12 		; move head to arg
-		call	_free			; call free
+		call	free wrt ..plt		; call free
 		mov	r12, rbx		; head = prev
 		mov	[r13], r12		; *lst = head
-		call	_ft_write_check3	; write something for debug
 		jmp	.start_loop
 		
 		.remove_mid:
@@ -86,12 +76,9 @@ _ft_list_remove_if:
 		mov	rdi, [r12]		; move content to arg
 		call	r15			; call	del
 		mov	rdi, r12		; move head to arg
-		call	_free			; call free
+		call	free wrt ..plt		; call free
 		mov	r12, [rbx + 8]		; head = prev_next;
-		call	_ft_write_check4	; write something for debug
 		jmp	.start_loop
-		
-
 
 	.done:
 	pop	rbx
@@ -100,76 +87,3 @@ _ft_list_remove_if:
 	pop	r13
 	pop	r12
 	ret		
-
-
-
-_ft_write_check1:
-	;----------------------
-	push	rdi
-	push	rsi
-	push	rdx
-	push	rax
-	mov	rdi, 1
-	mov	rdx, 8
-	lea	rsi, [rel str1]
-	call	_ft_write
-	pop	rax
-	pop	rdx
-	pop	rsi
-	pop	rdi
-	;----------------------
-	ret
-
-
-_ft_write_check2:
-	;----------------------
-	push	rdi
-	push	rsi
-	push	rdx
-	push	rax
-	mov	rdi, 1
-	mov	rdx, 8
-	lea	rsi, [rel str2]
-	call	_ft_write
-	pop	rax
-	pop	rdx
-	pop	rsi
-	pop	rdi
-	;----------------------
-	ret
-
-
-_ft_write_check3:
-	;----------------------
-	push	rdi
-	push	rsi
-	push	rdx
-	push	rax
-	mov	rdi, 1
-	mov	rdx, 5
-	lea	rsi, [rel str3]
-	call	_ft_write
-	pop	rax
-	pop	rdx
-	pop	rsi
-	pop	rdi
-	;----------------------
-	ret
-
-
-_ft_write_check4:
-	;----------------------
-	push	rdi
-	push	rsi
-	push	rdx
-	push	rax
-	mov	rdi, 1
-	mov	rdx, 7
-	lea	rsi, [rel str4]
-	call	_ft_write
-	pop	rax
-	pop	rdx
-	pop	rsi
-	pop	rdi
-	;----------------------
-	ret

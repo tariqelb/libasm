@@ -1,12 +1,12 @@
 section .data
-ptr_1 dq 0					; ptr
+
+section .note.GNU-stack noalloc noexec nowrite progbits
 
 section .text
-	global	_ft_putstr
-	extern	_ft_putchar
-	extern	_ft_write
+	global	ft_putstr
+	extern	ft_putchar
 
-_ft_putstr:					; function name
+ft_putstr:					; function name
 
 	push	rbx				; save rbx
 	mov	rbx, rdi			; store the string pointer in rbx
@@ -23,7 +23,7 @@ _ft_putstr:					; function name
 		push	rsi
 		push	rdx
 		push	rax
-		call	_ft_putchar		; sys call to _ft_putchar
+		call	ft_putchar		; sys call to _ft_putchar
 		pop	rax
 		pop	rdx
 		pop	rsi

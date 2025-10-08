@@ -2,11 +2,13 @@ section .data
 tmp_nbr times 11 db 0			; nbr string temp buffer
 nbr times 11 db 0			; nbr string temp buffer
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section .text
 
-	global	_ft_putnbr
+	global	ft_putnbr
 
-_ft_putnbr:
+ft_putnbr:
 
 	xor	rcx, rcx				; index
 	xor	r12, r12

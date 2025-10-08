@@ -1,11 +1,12 @@
 section .data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section .text
 
-	global	_ft_strcpy
-	extern	_ft_putchar
+	global	ft_strcpy
 
-_ft_strcpy:					; function name
+ft_strcpy:					; function name
 
 	xor	rcx, rcx			; initialize rcx with zero
 

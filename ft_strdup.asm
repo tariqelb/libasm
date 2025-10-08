@@ -1,22 +1,25 @@
 section	.data
 
+section .note.GNU-stack noalloc noexec nowrite progbits
+
 section	.text
 
-	global	_ft_strdup
-	extern	_malloc
-	extern	_ft_strlen
-	extern	___error
+	global	ft_strdup
+	extern	malloc
+	extern	ft_strlen
+	extern	__errno_location
 
-_ft_strdup:
+ft_strdup:
 	
 	xor	rcx, rcx				; initialize with zero
 	xor	rax,rax					; initialize rax to zero
-	call	_ft_strlen				; get s1 len
+	xor	r12, r12				; set register to zero
+	call	ft_strlen				; get s1 len
 
 	push	rdi					; save rdi arg
 	inc	rax					; add 1 for nil
 	mov	rdi, rax				; push len as arg to malloc in rdi
-	call	_malloc					; return rax allocated
+	call	malloc	wrt ..plt				; return rax allocated
     	test	rax, rax				; Check if malloc failed
     	jz	.error
 	
@@ -25,9 +28,9 @@ _ft_strdup:
 	xor	rcx, rcx				; initialize with zero
 	.strdup_loop_start:
 	
-		mov	r8b, byte [rdi + rcx]		; copy byte
-		mov	[rsi + rcx], r8b		; past byte
-		cmp	r8b, 0
+		mov	r12b, byte [rdi + rcx]		; copy byte
+		mov	[rsi + rcx], r12b		; past byte
+		cmp	r12b, 0
 		je	.strdup_loop_end		; jump to loop end
 
 		
@@ -40,8 +43,9 @@ _ft_strdup:
 	
 	.error:
 	pop	rdi
-	mov	r8, rax					; save errno number
-	call	___error				; call error to and get address of errno
-	mov	[rax], r8				; set errno error nbr in address
+	xor	r12, r12				; set register to zero
+	mov	r12, rax				; save errno number
+	call	__errno_location wrt ..plt		; call error to and get address of errno
+	mov	[rax], r12				; set errno error nbr in address
 	xor	rax, rax				; return null
 	ret
