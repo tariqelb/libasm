@@ -8,30 +8,51 @@ section .text
 
 ft_strcmp:					; function name
 
-	xor	rcx, rcx			; initialize rcx
-	xor	rax, rax			; set rax to zero
+	push	r12				; save r12
+	push	r13				; save r13
+	push	r14				; save r14
+	xor	r14, r14			; set rax to zero
+	xor	r13, r13			; set rax to zero
+	xor	r12, r12			; initialize r12
 
 	.strcmp_loop_start:			; start loop
-		xor	rax, rax
-		xor	rdx, rdx
-		mov	al, [rdi + rcx]		; store byte i on al s1[i]
-		mov	dl, [rsi + rcx]		; store byte i on dl s2[i]
+		xor	r13, r13
+		xor	r14, r14
+		mov	r13b, byte [rdi + r12]	; store byte i on al s1[i]
+		mov	r14b, byte [rsi + r12]	; store byte i on dl s2[i]
 		
-		cmp	al, dl			; compare al and dl if not equal jump
+		cmp	r13b, r14b		; compare al and dl if not equal jump
 		jne	.strcmp_loop_end	; jump to loop end
 		
-		test	al,al			; check if al == 0
+		test	r13b, r13b		; check if al == 0
 		jz	.strcmp_loop_end	; jump to end loop
 		
-		inc	rcx			; increament rcx
+		inc	r12			; increament r12
 		jmp	.strcmp_loop_start	; jump to loop start
 
 	.strcmp_loop_end:
 			
 	xor	rax, rax
 	xor	rdx, rdx
-	movzx	eax, al				; move al byte to eax 4 byte
-	movzx	edx, dl				; move dl byte to edx 4 byte
-	sub	eax, edx			; sub for comapre and return on rax
-	;read value as signed to fix bug
+	cmp	r13b, r14b 
+	je	.equal
+	jg	.greater
+	jl	.less
+	
+	.equal:
+		mov	rax, 0
+		jmp	.done
+
+	.greater:
+		mov	rax, 1
+		jmp	.done
+	
+	.less:
+		mov	rax, -1
+		jmp	.done
+	
+	.done:
+	pop	r14				; set rax to zero
+	pop	r13				; set rax to zero
+	pop	r12				; set rax to zero
 	ret

@@ -43,9 +43,11 @@ ft_strdup:
 	
 	.error:
 	pop	rdi
+	push	r12
 	xor	r12, r12				; set register to zero
 	mov	r12, rax				; save errno number
 	call	__errno_location wrt ..plt		; call error to and get address of errno
 	mov	[rax], r12				; set errno error nbr in address
 	xor	rax, rax				; return null
+	pop	r12
 	ret

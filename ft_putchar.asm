@@ -24,9 +24,11 @@ ft_putchar:
 	ret
 	
 	.error:
+	push	r12
 	neg	rax				; error nbr stored as negative value in rax
 	mov	r12, rax			; save errno number
 	call	__errno_location wrt ..plt	; call error to and get address of errno
 	mov	[rax], r12			; set errno error nbr in address
 	mov	rax, -1				; return write error number
+	pop	r12
 	ret

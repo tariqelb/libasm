@@ -19,15 +19,17 @@ ft_write:
 	syscall					
 	
 	test	rax, rax
-	js     .done				; check for error
+	js     .error				; check for error
 	
-	; ---- error handling ----
+	ret
+
 	.error:
+	push	r12
 	neg	rax				; rax = -errno
 	mov	r12, rax			; save errno value
 	call	__errno_location wrt ..plt	; returns pointer to errno in rax
 	mov	[rax], r12			; *errno = saved value
 	mov	rax, -1				; use rax to return write return value = -1
+	pop	r12
 	
-	.done:
 	ret

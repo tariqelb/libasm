@@ -15,23 +15,6 @@ void	ft_list_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *));
 int	ft_list_size(t_list *lst);
 
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
-{
-	t_list	*head;
-
-	if (new != NULL && lst != NULL)
-	{
-		head = *lst;
-		if (*lst == NULL)
-			*lst = new;
-		else
-		{
-			while (head->next != NULL)
-				head = head->next;
-			head->next = new;
-		}
-	}
-}
 
 t_list	*ft_lstnew(void *content)
 {
@@ -47,20 +30,6 @@ t_list	*ft_lstnew(void *content)
 }
 
 
-int	ft_lstsize(t_list *lst)
-{
-	int	i;
-
-	i = 0;
-	while (lst != NULL)
-	{
-		i++;
-		int *v = (int *) lst->content;
-		printf("%d [%d]\n", i, *v );
-		lst = lst->next;
-	}
-	return (i);
-}
 
 int	check(void *data)
 {
@@ -134,33 +103,24 @@ int	main()
 	int b = 20;
 	int c = 30;
 	
-
 	t_list *list = NULL;
-	t_list *temp = NULL;
 
-	ft_lstadd_back(&list, ft_lstnew(&a));
-	ft_lstadd_back(&list, ft_lstnew(&b));
-	ft_lstadd_back(&list, ft_lstnew(&c));
-
-	ft_lstadd_back(&temp, ft_lstnew(&a));
-	ft_lstadd_back(&temp, ft_lstnew(&b));
-	ft_lstadd_back(&temp, ft_lstnew(&c));
+	ft_list_push_front(&list, ft_lstnew(&a));
+	ft_list_push_front(&list, ft_lstnew(&b));
+	ft_list_push_front(&list, ft_lstnew(&c));
 
 	printf("-----\n");
-	printf("List size temp: [%d]\n", ft_lstsize(temp));
+	
 	printf("List size list: [%d]\n", ft_list_size(list));
+	
 	printf("-----\n");
-
-	t_list	*t1 = NULL;
-	t_list	*t2 = NULL;
-	ft_list_push_front(&t1, ft_lstnew(&a));
-	ft_list_push_front(&t1, ft_lstnew(&b));
-	ft_list_push_front(&t1, ft_lstnew(&c));
+	
+	ft_list_remove_if(&list, &check, &del);
+	
 	printf("-----\n");
-	//printf("List size list: [%d]\n", ft_list_size(t1));
-	ft_list_remove_if(&t1, &check, &del);
-	t_list *size = t1;
-	printf("List size temp: [%d]\n", ft_lstsize(size));
+	
+	printf("List size list: [%d]\n", ft_list_size(list));
+	
 	printf("-----\n");
 	return (0);
 }

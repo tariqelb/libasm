@@ -3,7 +3,7 @@ NAME = libasm
 SRC = ./ft_strlen.asm ./ft_putstr.asm ./ft_putchar.asm \
       ./ft_strcpy.asm ./ft_strdup.asm ./ft_putnbr.asm \
       ./ft_strcmp.asm ./ft_list_size.asm ./ft_list_remove_if.asm \
-      ./ft_list_push_front.asm
+      ./ft_list_push_front.asm ./ft_write.asm ./ft_read.asm
 
 OBJ = $(SRC:.asm=.o)
 
