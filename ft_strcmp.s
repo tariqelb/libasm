@@ -34,24 +34,9 @@ ft_strcmp:					; function name
 			
 	xor	rax, rax
 	xor	rdx, rdx
-	cmp	r13b, r14b 
-	je	.equal
-	jg	.greater
-	jl	.less
-	
-	.equal:
-		mov	rax, 0
-		jmp	.done
-
-	.greater:
-		mov	rax, 1
-		jmp	.done
-	
-	.less:
-		mov	rax, -1
-		jmp	.done
-	
-	.done:
+	movzx	rax, r13b 
+	movzx	rdx, r14b 
+	sub	rax, rdx 
 	pop	r14				; set rax to zero
 	pop	r13				; set rax to zero
 	pop	r12				; set rax to zero

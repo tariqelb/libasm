@@ -5,13 +5,6 @@
 #include <sys/errno.h>
 #include <fcntl.h>
 
-typedef struct	s_list
-{
-	void		*content;
-	struct s_list	*next;
-
-}		t_list;
-
 int	ft_strlen(char *str);
 void	ft_putchar(char c);
 void	ft_putstr(char	*str);
@@ -21,41 +14,6 @@ char	*ft_putnbr(int nbr);
 char	*ft_strdup(char *s1);
 size_t	ft_write(int fd, const void *buff, size_t nbytes);
 size_t	ft_read(int fd, void *buff, size_t nbytes);
-
-void	ft_list_push_front(t_list **lst, t_list *new);
-void	ft_list_remove_if(t_list **lst, int (*check)(void *), void (*del)(void *));
-int	ft_list_size(t_list *lst);
-
-
-t_list	*ft_lstnew(void *content)
-{
-	t_list	*list;
-
-	list = NULL;
-	list = (t_list *) malloc(sizeof(t_list));
-	if (list == NULL)
-		return (NULL);
-	list->content = content;
-	list->next = NULL;
-	return (list);
-}
-
-int	check(void *data)
-{
-	int *cnt = (int *) data;
-	if (*cnt < 15)
-		return (1);
-	return (0);
-}
-
-void	del(void *data)
-{
-	int *cnt = (int *) data;
-	printf("Data : %d\n", *cnt);
-	return;
-}
-
-
 
 
 int	main(void)
@@ -71,22 +29,33 @@ int	main(void)
 	//-------------------------------------------------
 	printf("Start ft_strlen test : ----------------\n\n");
 	printf("%d\n", ft_strlen(str));
+	printf("%d\n", ft_strlen(""));
 	printf("\nEnd ft_strlen test   . ----------------\n\n");
 	
 	//-------------------------------------------------
 	printf("Start ft_strcpy test : ----------------\n\n");
 	printf("copy : [%s]", ft_strcpy(dest, str));
+	printf("copy : [%s]", ft_strcpy(dest, ""));
 	printf("\nEnd ft_strcpy test   . ----------------\n\n");
 	
 	//-------------------------------------------------
 	printf("Start ft_strcmp test : ----------------\n\n");
 	printf("cmp s1 and s2       : [%d]\n", ft_strcmp(s1, s2));	
 	printf("origin cmp s1 and s2: [%d]\n", strcmp(s1, s2));	
+	printf("cmp s1 and s2       : [%d]\n", ft_strcmp("", s2));	
+	printf("origin cmp s1 and s2: [%d]\n", strcmp("", s2));	
+	printf("cmp s1 and s2       : [%d]\n", ft_strcmp(s1, ""));	
+	printf("origin cmp s1 and s2: [%d]\n", strcmp(s1, ""));	
+	printf("cmp s1 and s2       : [%d]\n", ft_strcmp("abc", "abc"));	
+	printf("origin cmp s1 and s2: [%d]\n", strcmp("abc", "abc"));	
 	printf("\nEnd ft_strcmp test : ----------------\n\n");
 	
 	//-------------------------------------------------
 	printf("Start ft_strdup test : ----------------\n\n");
 	char *s3 = ft_strdup("print s");
+	printf("s3: [%s]\n", s3);
+	free(s3);
+	s3 = ft_strdup("");
 	printf("s3: [%s]\n", s3);
 	free(s3);
 	printf("\nEnd ft_strdup test : ----------------\n\n");
@@ -118,32 +87,5 @@ int	main(void)
 	printf("\nEnd ft_read test : ----------------\n\n");
 
 	close(fd);
-	//-------------------------------------------------
-	printf("Start list test : ----------------\n\n");
-	int a = 10;
-	int b = 20;
-	int c = 30;
-	
-	t_list *list = NULL;
-
-	ft_list_push_front(&list, ft_lstnew(&a));
-	ft_list_push_front(&list, ft_lstnew(&b));
-	ft_list_push_front(&list, ft_lstnew(&c));
-
-	printf("-----\n");
-	
-	printf("List size list: [%d]\n", ft_list_size(list));
-	
-	printf("-----\n");
-	
-	ft_list_remove_if(&list, &check, &del);
-	
-	printf("-----\n");
-	
-	printf("List size list: [%d]\n", ft_list_size(list));
-	
-	printf("\nEnd -----\n");
-	return (0);
-
 	return (0);
 }
