@@ -23,6 +23,4 @@ clean:
 fclean: clean
 	rm -f $(NAME).a
 
-c: all clean
-
 re: fclean all
